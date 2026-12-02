@@ -68,6 +68,10 @@ SCOPES = ["https://www.googleapis.com/auth/spreadsheets.readonly"]
 sheet_usa = "USA"
 sheet_uk = "UK"
 PKST_DATE = pytz.timezone("Asia/Karachi")
+USA_BRANDS = ["BookMarketeers", "Writers Clique", "Aurora Writers", "KDP"]
+UK_BRANDS = ["Authors Solution", "Book Publication", "Books Publisher", "Readerz"]
+REVIEW_BRANDS = ["BookMarketeers", "Writers Clique", "Authors Solution", "Book Publication",
+                 "Aurora Writers", "Books Publisher", "Readerz"]
 
 now_pk = datetime.now(PKST_DATE)
 current_year = now_pk.year
@@ -188,7 +192,7 @@ def load_sent_reviews(sheet_name: str, name: str):
         (data_original["Project Manager"] == name) &
         ((data_original["Trustpilot Review"] == "Pending") | (data_original["Trustpilot Review"] == "Sent")) &
         (data_original["Brand"].isin(
-            ["BookMarketeers", "Writers Clique", "Authors Solution", "Book Publication", "Aurora Writers", "Books Publisher", "Readerz"])) &
+            REVIEW_BRANDS)) &
         (data_original["Status"] == "Published")
         ]
 
@@ -214,7 +218,7 @@ def load_pending_reviews(sheet_name: str, name: str) -> tuple:
         (data_original["Project Manager"] == name) &
         (data_original["Trustpilot Review"] == "Pending") &
         (data_original["Brand"].isin(
-            ["BookMarketeers", "Writers Clique", "Authors Solution", "Book Publication", "Aurora Writers", "Books Publisher", "Readerz"])) &
+            REVIEW_BRANDS)) &
         (data_original["Status"] == "Published")
         ]
 
@@ -261,7 +265,7 @@ def load_attained_reviews(sheet_name: str, name: str, year: int, month_number=No
             (data_original["Project Manager"] == name) &
             (data_original["Trustpilot Review"] == "Attained") &
             (data_original["Brand"].isin(
-                ["BookMarketeers", "Writers Clique", "Authors Solution", "Book Publication", "Aurora Writers", "Books Publisher", "Readerz"]))
+                REVIEW_BRANDS))
             ]
 
         data = data.sort_values(by="Trustpilot Review Date", ascending=True)
@@ -304,7 +308,7 @@ def load_total_reviews(sheet_name: str, name: str, year: int, month_number=None)
             ((data_original["Trustpilot Review"] == "Pending") |
              (data_original["Trustpilot Review"] == "Sent")) &
             (data_original["Brand"].isin(
-                ["BookMarketeers", "Writers Clique", "Authors Solution", "Book Publication", "Aurora Writers", "Books Publisher", "Readerz"])) &
+                REVIEW_BRANDS)) &
             (data_original["Status"] == "Published")
             ]
         data_count["Publishing Date"] = pd.to_datetime(
@@ -447,13 +451,7 @@ def send_attained_reviews_per_pm(pm_name: str, email: str, sheet_name: str, year
 def printing_data_month(month: int, year: int, choice: str) -> pd.DataFrame:
     """Get printing data filtered by month"""
     try:
-        usa_brands = ["BookMarketeers", "Writers Clique", "Aurora Writers", "KDP"]
-        uk_brands = ["Authors Solution", "Book Publication", "Books Publisher", "Readerz"]
-
-        if choice == "USA":
-            selected_brands = usa_brands
-        else:
-            selected_brands = uk_brands
+        selected_brands = USA_BRANDS if choice == "USA" else UK_BRANDS
         data = get_sheet_data("Printing")
 
         columns = list(data.columns)
@@ -491,13 +489,7 @@ def printing_data_month(month: int, year: int, choice: str) -> pd.DataFrame:
 
 def printing_data_year(year: int, choice: str) -> pd.DataFrame:
     data = get_sheet_data("Printing")
-    usa_brands = ["BookMarketeers", "Writers Clique", "Aurora Writers", "KDP"]
-    uk_brands = ["Authors Solution", "Book Publication", "Books Publisher", "Readerz"]
-
-    if choice == "USA":
-        selected_brands = usa_brands
-    else:
-        selected_brands = uk_brands
+    selected_brands = USA_BRANDS if choice == "USA" else UK_BRANDS
     data = get_sheet_data("Printing")
     if data.empty:
         return pd.DataFrame()
@@ -537,13 +529,7 @@ def printing_data_year(year: int, choice: str) -> pd.DataFrame:
 
 def printing_data_search(year: int, choice: str) -> pd.DataFrame:
     data = get_sheet_data("Printing")
-    usa_brands = ["BookMarketeers", "Writers Clique", "Aurora Writers", "KDP"]
-    uk_brands = ["Authors Solution", "Book Publication", "Books Publisher", "Readerz"]
-
-    if choice == "USA":
-        selected_brands = usa_brands
-    else:
-        selected_brands = uk_brands
+    selected_brands = USA_BRANDS if choice == "USA" else UK_BRANDS
     data = get_sheet_data("Printing")
     if data.empty:
         return pd.DataFrame()
@@ -584,13 +570,7 @@ def printing_data_search(year: int, choice: str) -> pd.DataFrame:
 
 def get_printing_upcoming(choice: str):
     data = get_sheet_data("Printing")
-    usa_brands = ["BookMarketeers", "Writers Clique", "Aurora Writers", "KDP"]
-    uk_brands = ["Authors Solution", "Book Publication", "Books Publisher", "Readerz"]
-
-    if choice == "USA":
-        selected_brands = usa_brands
-    else:
-        selected_brands = uk_brands
+    selected_brands = USA_BRANDS if choice == "USA" else UK_BRANDS
     data = get_sheet_data("Printing")
     if data.empty:
         return pd.DataFrame(), pd.DataFrame()
