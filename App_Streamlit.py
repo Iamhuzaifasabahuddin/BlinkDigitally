@@ -64,9 +64,9 @@ PRINTING_DATE_COLUMNS = ["Order Date", "Shipping Date", "Fulfilled"]
 PLATFORMS = ["Amazon", "Barnes & Noble", "Ingram Spark", "Draft2Digital", "Kobo", "LULU", "FAV", "ACX"]
 USA_BRANDS = ["BookMarketeers", "Writers Clique", "KDP", "Aurora Writers"]
 USA_PRINTING_BRANDS = ["BookMarketeers", "Writers Clique", "Aurora Writers", "KDP"]
-UK_BRANDS = ["Authors Solution", "Book Publication", "Books Publisher"]
+UK_BRANDS = ["Authors Solution", "Book Publication", "Books Publisher", "Readerz"]
 REVIEW_BRANDS = ["BookMarketeers", "Writers Clique", "Aurora Writers",
-                 "Authors Solution", "Book Publication", "Books Publisher"]
+                 "Authors Solution", "Book Publication", "Books Publisher", "Readerz"]
 ALLOWED_BRANDS = ["BookMarketeers", "Writers Clique", "Aurora Writers",
                   "Authors Solution", "Book Publication"]
 COPYRIGHT_RATES = {"USA": 65, "Canada": 46, "UK": 42}
@@ -1780,6 +1780,7 @@ def render_review_details_view(*, choice: str, data: pd.DataFrame, pm_list: list
         - 📔 **Authors Solution:** `{brands.get("Authors Solution", "N/A")}`
         - 📘 **Book Publication:** `{brands.get("Book Publication", "N/A")}`
         - 📘 **Books Publisher:** `{brands.get("Books Publisher", "N/A")}`
+        - 📗 **Readerz:** `{brands.get("Readerz", "N/A")}`
 
         **Platforms**
         - 🅰 **Amazon:** `{platforms.get("Amazon", "N/A")}`
@@ -2544,6 +2545,7 @@ def main() -> None:
                         authors_solution = brands.get("Authors Solution", "N/A")
                         book_publication = brands.get("Book Publication", "N/A")
                         books_publisher = brands.get("Books Publisher", "N/A")
+                        readerz = brands.get("Readerz", "N/A")
 
                         platforms = data["Platform"].value_counts()
                         amazon = platforms.get("Amazon", "N/A")
@@ -2609,6 +2611,7 @@ def main() -> None:
                                         - 📔 **Authors Solution:** `{authors_solution}`
                                         - 📘 **Book Publication:** `{book_publication}`
                                         - 📘 **Books Publisher:** `{books_publisher}`
+                                        - 📗 **Readerz:** `{readerz}`
 
                                         **Platforms**
                                         - 🅰 **Amazon:** `{amazon}`
